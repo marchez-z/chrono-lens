@@ -1,5 +1,7 @@
 # Chrono-Lens
 
+*Chrono-Lens shows a monument in Rome as it may have looked in another era, from the angle of your own photo. A team project from a 2.5-hour hackathon. The rest of this README is in Italian.*
+
 > Scatti una foto a un monumento di Roma, scegli un'epoca, vedi com'era **dalla stessa angolazione** e leggi cosa è cambiato.
 
 | Oggi | Roma imperiale (ricostruzione AI) |
@@ -17,22 +19,22 @@ Davanti a un monumento di Roma è difficile immaginare com'era secoli fa. Le ric
 ## Come funziona
 
 ```
-📱 foto + epoca
+foto + epoca
    │
    ▼
-🧠 Claude (visione) ── riconosce il monumento tra quelli schedati
+Claude (visione) ── riconosce il monumento tra quelli schedati
    │                   scrive la spiegazione usando SOLO schede storiche verificate
    │                   scrive la descrizione visiva dell'epoca per il generatore
    ▼
-🎨 FLUX.1 Depth ────── estrae la mappa di profondità della foto e ridisegna la scena
+FLUX.1 Depth ────── estrae la mappa di profondità della foto e ridisegna la scena
    │                   nell'epoca scelta: la prospettiva resta identica, senza modelli 3D
    ▼
-↔️ slider prima/dopo + "cosa è cambiato" + racconto storico
+slider prima/dopo + "cosa è cambiato" + racconto storico
 ```
 
 - **Riconoscimento affidabile:** Claude risponde con un output strutturato (Pydantic) e l'id del monumento è vincolato alla lista delle schede, oppure `"sconosciuto"`. Non può inventare un luogo.
 - **Niente date inventate:** cambiamenti e spiegazione si basano solo su [`schede.json`](schede.json).
-- **Demo robusta:** le ricostruzioni migliori sono salvate in [`cache/`](cache) a coppie con la stessa inquadratura; se il generatore è lento o non risponde, l'app usa quelle.
+- **Funziona anche senza generatore:** le ricostruzioni migliori sono salvate in [`cache/`](cache) a coppie con la stessa inquadratura; se il generatore è lento o non risponde, l'app usa quelle.
 
 ## Risultati
 
@@ -51,7 +53,7 @@ Il test si ripete con `python brain.py foto_test medioevo`.
 
 ## Prossimi passi
 
-Realtà aumentata dal vivo, GPS per il riconoscimento immediato, estensione a migliaia di monumenti tramite Wikidata, incisioni di Piranesi come riferimento di stile, percorsi per guide e scuole.
+GPS per il riconoscimento immediato ed estensione ad altri monumenti tramite Wikidata.
 
 ## Tecnologie
 
